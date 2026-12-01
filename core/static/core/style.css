@@ -38,7 +38,6 @@ body {
   width: 100%;
 }
 
-/* --- HEADER / NAVBAR --- */
 .main-header {
   padding: 24px 0;
 }
@@ -88,7 +87,6 @@ body {
   color: #ffffff;
 }
 
-/* --- HERO SECTION --- */
 .hero {
   position: relative;
   height: 600px;
@@ -187,7 +185,6 @@ body {
   color: #ffffff;
 }
 
-/* --- STATS SECTION --- */
 .stats-section {
   padding: 30px 0;
   border-top: 1px solid rgba(0,0,0,0.08);
@@ -214,7 +211,7 @@ body {
   color: var(--text-muted);
 }
 
-/* --- SECTION HEADINGS --- */
+
 .section-header {
   display: flex;
   justify-content: space-between;
@@ -235,7 +232,6 @@ body {
   font-weight: 500;
 }
 
-/* --- HOUSES GRID & CARDS --- */
 .houses-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
@@ -291,7 +287,6 @@ body {
   color: var(--text-muted);
 }
 
-/* --- FEATURED SPLIT SECTION --- */
 .split-feature {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -366,7 +361,6 @@ body {
   max-width: 400px;
 }
 
-/* --- HOUSE DETAILS LIST (CASAS PAGE) --- */
 .house-list-item {
   display: flex;
   justify-content: space-between;
@@ -446,7 +440,7 @@ body {
   color: #a0aec0;
 }
 
-/* --- FOOTER --- */
+
 .main-footer {
   background-color: var(--bg-dark);
   color: #ffffff;
@@ -509,4 +503,136 @@ body {
   justify-content: space-between;
   font-size: 0.75rem;
   color: #718096;
+}
+
+.sub-tag-muted {
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+
+.sub-tag-muted::before {
+  background-color: var(--text-muted);
+}
+
+
+.btn-outline-escuro {
+  color: var(--text-main);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+
+.houses-grid-casas {
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+
+.house-img-wrapper-casas {
+  height: 320px;
+}
+
+
+.casas-header {
+  margin-bottom: 40px;
+  margin-top: 20px;
+}
+
+
+.casas-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+
+.casas-titulo {
+  font-size: 2.5rem;
+}
+
+
+.casas-subtitulo {
+  color: var(--text-muted);
+  max-width: 420px;
+  font-size: 0.9rem;
+}
+
+
+.filtros-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 32px;
+}
+
+
+.filtro-input,
+.filtro-select {
+  font-family: inherit;
+  font-size: 0.9rem;
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  padding: 10px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-sm);
+}
+
+
+.filtro-busca {
+  flex: 1;
+  min-width: 200px;
+}
+
+
+.filtro-hospedes {
+  width: 150px;
+}
+
+
+.paginacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 60px;
+}
+
+
+.paginacao-info {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+
+.detalhes-section {
+  margin-bottom: 60px;
+}
+
+
+.detalhes-titulo {
+  margin-bottom: 24px;
+}
+
+
+.cta-card-casas {
+  background-color: #23f1ebd8;
+  color: var(--text-main);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+
+.cta-titulo-casas {
+  color: var(--text-main);
+  margin-bottom: 8px;
+}
+
+
+.cta-desc-casas {
+  color: var(--text-muted);
+  margin-bottom: 0;
 }
