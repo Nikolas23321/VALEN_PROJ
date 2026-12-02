@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Excluir Casa</title>
+  <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+  <header class="main-header">
+    <div class="container">
+      <a href="{% url 'home' %}" class="logo">Valen<span>.</span></a>
+      <nav class="main-nav">
+        <a href="{% url 'home' %}" class="nav-link">Início</a>
+        <a href="{% url 'casas' %}" class="nav-link active">Casas</a>
+        <a href="{% url 'sobre' %}" class="nav-link">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container detalhes-section">
+    {% include "core/mensagens.html" %}
+
+    <div class="crud-confirm-card">
+      <span class="sub-tag sub-tag-muted">Confirmar exclusão</span>
+      <h1 class="section-title detalhes-titulo">Excluir "{{ casa.titulo|default:casa }}"?</h1>
+      <p class="split-text">
+        Essa ação removerá o registro permanentemente do banco de dados. Tem certeza de que deseja continuar?
+      </p>
+
+      <form method="post" class="btn-group">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-dark">Sim, excluir casa</button>
+        <a href="{% url 'casas' %}" class="btn btn-outline-escuro">Cancelar</a>
+      </form>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Valen Agência</span>
+        <span>CRUD de Casas</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

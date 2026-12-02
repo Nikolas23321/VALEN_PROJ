@@ -1,0 +1,40 @@
+{% extends "core/base.html" %}
+
+{% block title %}Entrar - Valen{% endblock %}
+
+{% block content %}
+<div class="container detalhes-section">
+  <div class="casas-header">
+    <h1 class="section-title casas-titulo">Entrar no Portal</h1>
+  </div>
+
+  <form method="post" class="crud-form-card">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+
+    <div class="crud-campos">
+      <div class="crud-campo">
+        <label for="id_username" class="crud-label">Usuário</label>
+        <input type="text" id="id_username" name="username"
+               value="{{ form.username.value|default_if_none:'' }}"
+               autocomplete="username" required>
+        {{ form.username.errors }}
+      </div>
+
+      <div class="crud-campo">
+        <label for="id_password" class="crud-label">Senha</label>
+        <input type="password" id="id_password" name="password"
+               autocomplete="current-password" required>
+        {{ form.password.errors }}
+      </div>
+    </div>
+
+    <div class="btn-group crud-acoes">
+      <button type="submit" class="btn btn-primary">Entrar</button>
+      {% if not user.is_authenticated %}
+        <a href="{% url 'cadastrar_usuario' %}" class="btn btn-outline-escuro">Criar conta</a>
+      {% endif %}
+    </div>
+  </form>
+</div>
+{% endblock %}

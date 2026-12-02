@@ -1,21 +1,18 @@
-from django.shortcuts import render
-from .models import Casa, Objetivo
+from django.contrib import messages
+from django.contrib.auth.decorators import login_required, user_passes_test
 from django.core.paginator import Paginator
 from django.db.models import Max, Q
+from django.shortcuts import get_object_or_404, redirect, render
 
-# Create your views here.
-
+from usuarios.permissions import usuario_editor
+from .forms import CasaForm
 from .models import Casa, Categoria, Objetivo
 
-
-
-
 def inicio(request):
-    casas_destaque = Casa.objects.filter(em_destaque=True).select_related("categoria")
+    casas_destaque = Casa.objects.select_related("categoria").filter(destaque=True)[:3]
     objetivos = Objetivo.objects.all()
     quantidade_casas = Casa.objects.count()
     maior_capacidade = Casa.objects.aggregate(maior=Max("hospedes"))["maior"] or 0
-
 
     return render(
         request,
@@ -28,17 +25,12 @@ def inicio(request):
         },
     )
 
-
-
-
 def casas(request):
     queryset = Casa.objects.select_related("categoria").all()
-
 
     busca = request.GET.get("q", "").strip()
     categoria_id = request.GET.get("categoria", "").strip()
     hospedes_min = request.GET.get("hospedes", "").strip()
-
 
     if busca:
         queryset = queryset.filter(
@@ -47,22 +39,17 @@ def casas(request):
             | Q(descricao__icontains=busca)
         )
 
-
     if categoria_id.isdigit():
         queryset = queryset.filter(categoria_id=int(categoria_id))
 
-
     if hospedes_min.isdigit():
         queryset = queryset.filter(hospedes__gte=int(hospedes_min))
-
 
     paginator = Paginator(queryset, 4)
     page_number = request.GET.get("page")
     page_obj = paginator.get_page(page_number)
 
-
     categorias = Categoria.objects.order_by("nome")
-
 
     return render(
         request,
@@ -77,9 +64,72 @@ def casas(request):
         },
     )
 
-
-
-
 def sobre(request):
     objetivos = Objetivo.objects.all()
     return render(request, "core/sobre.html", {"objetivos": objetivos})
+
+def casa_detalhe(request, pk):
+    casa = get_object_or_404(Casa.objects.select_related("categoria"), pk=pk)
+    return render(request, "core/casa_detalhe.html", {"casa": casa})
+
+@login_required
+@user_passes_test(usuario_editor)
+def casa_criar(request):
+    if request.method == "POST":
+        form = CasaForm(request.POST, request.FILES)
+        if form.is_valid():
+            casa = form.save()
+            messages.success(request, f'Casa "{casa}" cadastrada com sucesso!')
+            return redirect("casas")
+    else:
+        form = CasaForm()
+
+    return render(
+        request,
+        "core/casa_form.html",
+        {
+            "form": form,
+            "acao": "Cadastrar",
+        },
+    )
+
+@login_required
+@user_passes_test(usuario_editor)
+def casa_editar(request, pk):
+    casa = get_object_or_404(Casa, pk=pk)
+
+    if request.method == "POST":
+        form = CasaForm(request.POST, request.FILES, instance=casa)
+        if form.is_valid():
+            form.save()
+            messages.success(request, f'Casa "{casa}" atualizada com sucesso!')
+            return redirect("casas")
+    else:
+        form = CasaForm(instance=casa)
+
+    return render(
+        request,
+        "core/casa_form.html",
+        {
+            "form": form,
+            "casa": casa,
+            "acao": "Salvar alterações",
+        },
+    )
+
+@login_required
+@user_passes_test(usuario_editor)
+def casa_excluir(request, pk):
+    casa = get_object_or_404(Casa, pk=pk)
+
+    if request.method == "POST":
+        nome_casa = str(casa)
+        casa.delete()
+        messages.success(request, f'Casa "{nome_casa}" excluída com sucesso!')
+        return redirect("casas")
+
+    return render(
+        request,
+        "core/casa_confirmar_exclusao.html",
+        {"casa": casa},
+    )

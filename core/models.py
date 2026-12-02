@@ -20,9 +20,9 @@ class Casa(models.Model):
         default="Litoral do Rio Grande do Norte"
     )
     descricao = models.TextField()
-    imagem = models.URLField()
-    em_destaque = models.BooleanField(default=True)
+    imagem = models.ImageField(upload_to="casas/", blank=True, null=True)
     ordem = models.PositiveIntegerField(default=1)
+    destaque = models.BooleanField(default=False, verbose_name="Destaque na página inicial")
 
     categoria = models.ForeignKey(
         Categoria,

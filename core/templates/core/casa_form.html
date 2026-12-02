@@ -1,0 +1,83 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ acao }} Casa</title>
+  <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+  <header class="main-header">
+    <div class="container">
+      <a href="{% url 'home' %}" class="logo">Valen<span>.</span></a>
+      <nav class="main-nav">
+        <a href="{% url 'home' %}" class="nav-link">Início</a>
+        <a href="{% url 'casas' %}" class="nav-link active">Casas</a>
+        <a href="{% url 'sobre' %}" class="nav-link">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container detalhes-section">
+    {% include "core/mensagens.html" %}
+
+    <div class="casas-header">
+      <span class="sub-tag sub-tag-muted">US8 • Gerenciamento</span>
+      <h1 class="section-title casas-titulo">
+        {% if casa %}
+          Editar casa: {{ casa.titulo|default:casa }}
+        {% else %}
+          Cadastrar nova casa
+        {% endif %}
+      </h1>
+      <p class="casas-subtitulo">
+        Preencha os dados abaixo para salvar as informações da casa no sistema.
+      </p>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="crud-form-card">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="mensagem-alerta mensagem-error">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      <div class="crud-campos">
+        {% for field in form %}
+          <div class="crud-campo">
+            <label for="{{ field.id_for_label }}" class="crud-label">
+              {{ field.label }}
+            </label>
+            {{ field }}
+            {% if field.help_text %}
+              <small class="crud-ajuda">{{ field.help_text }}</small>
+            {% endif %}
+            {% if field.errors %}
+              <div class="crud-erro">
+                {{ field.errors }}
+              </div>
+            {% endif %}
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="btn-group crud-acoes">
+        <button type="submit" class="btn btn-primary">{{ acao }}</button>
+        <a href="{% url 'casas' %}" class="btn btn-outline-escuro">Cancelar</a>
+      </div>
+    </form>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Valen Agência</span>
+        <span>CRUD de Casas</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

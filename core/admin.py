@@ -1,13 +1,11 @@
 from django.contrib import admin
 from .models import Casa, Categoria, Objetivo
 
-# Register your models here.
-
 @admin.register(Casa)
 class CasaAdmin(admin.ModelAdmin):
-    list_display = ('numero', 'titulo', 'localizacao', 'hospedes', 'quartos', 'categoria', 'em_destaque')
+    list_display = ('numero', 'titulo', 'localizacao', 'hospedes', 'quartos', 'categoria', 'ordem')
     search_fields = ('titulo', 'localizacao')
-    list_filter = ('categoria', 'em_destaque')
+    list_filter = ('categoria',)
 
 
 @admin.register(Categoria)

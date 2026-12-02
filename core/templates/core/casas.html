@@ -1,22 +1,37 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-
 {% block title %}Casas de Praia Valen{% endblock %}
-
 
 {% block content %}
 <div class="container">
+  {% if messages %}
+    <div class="mensagens-lista">
+      {% for message in messages %}
+        <div class="mensagem-alerta mensagem-{{ message.tags|default:'info' }}">
+          <span>{{ message }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
   <div class="casas-header">
     <span class="sub-tag sub-tag-muted">- PORTFÓLIO DE CASAS</span>
     <div class="casas-header-top">
-      <h1 class="section-title casas-titulo">Nossas casas<br>de praia</h1>
-      <p class="casas-subtitulo">
-        Casas selecionadas no litoral do Rio Grande do Norte, de grupos pequenos a turmas de até 20 pessoas. Escolha pelo tamanho do grupo e pelo clima que você procura.
-      </p>
+      <div class="casas-header-texto">
+        <h1 class="section-title casas-titulo">Nossas casas<br>de praia</h1>
+        <p class="casas-subtitulo">
+          Casas selecionadas no litoral do Rio Grande do Norte, de grupos pequenos a turmas de até 20 pessoas. Escolha pelo tamanho do grupo e pelo clima que você procura.
+        </p>
+      </div>
+
+      {% if user.is_authenticated and user.is_superuser or user.groups.exists %}
+        <div class="btn-group">
+          <a href="{% url 'casa_criar' %}" class="btn btn-primary">Nova casa</a>
+        </div>
+      {% endif %}
     </div>
   </div>
-
 
   <form method="get" class="filtros-form">
     <input
@@ -27,7 +42,6 @@
       class="filtro-input filtro-busca"
     />
 
-
     <select name="categoria" class="filtro-select">
       <option value="">Todas as categorias</option>
       {% for cat in categorias %}
@@ -36,7 +50,6 @@
         </option>
       {% endfor %}
     </select>
-
 
     <input
       type="number"
@@ -47,58 +60,63 @@
       class="filtro-input filtro-hospedes"
     />
 
-
     <button type="submit" class="btn btn-dark">Filtrar</button>
-    <a href="{% url 'casas' %}" class="btn btn-outline btn-outline-escuro">Limpar</a>
+    <a href="{% url 'casas' %}" class="btn btn-outline-escuro">Limpar</a>
   </form>
-
 
   <div class="houses-grid houses-grid-casas">
     {% for casa in casas %}
       <div class="house-card">
         <div class="house-img-wrapper house-img-wrapper-casas">
           <span class="house-badge">{{ casa.numero }}</span>
-          <img src="{{ casa.imagem }}" alt="{{ casa.titulo }}" class="house-img">
+          {% if casa.imagem %}
+            <img src="{{ casa.imagem.url }}" alt="{{ casa.titulo }}" class="house-img">
+          {% else %}
+            <div class="crud-sem-imagem">Sem imagem</div>
+          {% endif %}
         </div>
         <h3 class="house-title">{{ casa.titulo }}</h3>
         <p class="house-details">
           {{ casa.localizacao }} • {{ casa.hospedes }} hóspedes
         </p>
+        <div class="btn-group crud-card-acoes">
+          <a href="{% url 'casa_detalhe' casa.pk %}" class="btn btn-outline-escuro">Ver detalhes</a>
+          {% if user.is_authenticated and user.is_superuser or user.groups.exists %}
+            <a href="{% url 'casa_editar' casa.pk %}" class="btn btn-outline-escuro">Editar</a>
+            <a href="{% url 'casa_excluir' casa.pk %}" class="btn btn-dark">Excluir</a>
+          {% endif %}
+        </div>
       </div>
     {% empty %}
       <p>Nenhuma casa encontrada com os filtros selecionados.</p>
     {% endfor %}
   </div>
 
-
   {% if page_obj.paginator.num_pages > 1 %}
     <div class="paginacao">
       {% if page_obj.has_previous %}
         <a
           href="?page={{ page_obj.previous_page_number }}&q={{ busca }}&categoria={{ categoria_selecionada }}&hospedes={{ hospedes_min }}"
-          class="btn btn-outline btn-outline-escuro"
+          class="btn btn-outline-escuro"
         >
           &larr; Anterior
         </a>
       {% endif %}
 
-
       <span class="paginacao-info">
         Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
       </span>
 
-
       {% if page_obj.has_next %}
         <a
           href="?page={{ page_obj.next_page_number }}&q={{ busca }}&categoria={{ categoria_selecionada }}&hospedes={{ hospedes_min }}"
-          class="btn btn-outline btn-outline-escuro"
+          class="btn btn-outline-escuro"
         >
           Próxima &rarr;
         </a>
       {% endif %}
     </div>
   {% endif %}
-
 
   <section class="detalhes-section">
     <span class="sub-tag sub-tag-muted">- DETALHES</span>
@@ -114,6 +132,13 @@
         </div>
         <div class="house-list-desc">
           {{ casa.descricao }}
+          <div class="btn-group crud-card-acoes">
+            <a href="{% url 'casa_detalhe' casa.pk %}" class="btn btn-outline-escuro">Detalhes</a>
+            {% if user.is_authenticated and user.is_superuser or user.groups.exists %}
+              <a href="{% url 'casa_editar' casa.pk %}" class="btn btn-outline-escuro">Editar</a>
+              <a href="{% url 'casa_excluir' casa.pk %}" class="btn btn-dark">Excluir</a>
+            {% endif %}
+          </div>
         </div>
       </div>
     {% empty %}
@@ -121,15 +146,14 @@
     {% endfor %}
   </section>
 
-
   <section class="cta-card cta-card-casas">
-    <div>
+    <div class="casas-header-texto">
       <h2 class="cta-title cta-titulo-casas">Não sabe qual escolher?</h2>
       <p class="cta-desc cta-desc-casas">Conta um pouco sobre a sua viagem e veja o que guia a escolha na nossa página sobre a agência.</p>
     </div>
     <div class="btn-group">
       <a href="{% url 'sobre' %}" class="btn btn-dark">Sobre a Valen</a>
-      <a href="{% url 'home' %}" class="btn btn-outline btn-outline-escuro">Voltar ao início</a>
+      <a href="{% url 'home' %}" class="btn btn-outline-escuro">Voltar ao início</a>
     </div>
   </section>
 </div>
