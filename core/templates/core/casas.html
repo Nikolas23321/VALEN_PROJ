@@ -1,77 +1,136 @@
 {% extends 'core/base.html' %}
 {% load static %}
 
-{% block title %}Casas de Praia - Valen{% endblock %}
+
+{% block title %}Casas de Praia Valen{% endblock %}
+
 
 {% block content %}
 <div class="container">
-
-
-    <div style="margin-bottom: 40px; margin-top: 20px;">
-        <span class="sub-tag" style="color: var(--text-muted); margin-bottom: 4px;">— PORTFÓLIO DE CASAS</span>
-        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 40px;">
-            <h1 class="section-title" style="font-size: 2.5rem;">Nossas casas<br>de praia</h1>
-            <p style="color: var(--text-muted); max-width: 420px; font-size: 0.9rem;">
-                Casas selecionadas no litoral do Rio Grande do Norte, de grupos pequenos a turmas de até 20 pessoas. Escolha pelo tamanho do grupo e pelo clima que você procura.
-            </p>
-        </div>
+  <div class="casas-header">
+    <span class="sub-tag sub-tag-muted">- PORTFÓLIO DE CASAS</span>
+    <div class="casas-header-top">
+      <h1 class="section-title casas-titulo">Nossas casas<br>de praia</h1>
+      <p class="casas-subtitulo">
+        Casas selecionadas no litoral do Rio Grande do Norte, de grupos pequenos a turmas de até 20 pessoas. Escolha pelo tamanho do grupo e pelo clima que você procura.
+      </p>
     </div>
+  </div>
 
 
-    <div class="houses-grid" style="grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 60px;">
+  <form method="get" class="filtros-form">
+    <input
+      type="text"
+      name="q"
+      value="{{ busca }}"
+      placeholder="Buscar por nome ou localização..."
+      class="filtro-input filtro-busca"
+    />
 
-        {% for casa in casas %}
-        <div class="house-card">
-            <div class="house-img-wrapper" style="height: 320px;">
-                <span class="house-badge">{{ casa.numero }}</span>
-                <img src="{{ casa.imagem }}" alt="{{ casa.titulo }}" class="house-img">
-            </div>
-            <h3 class="house-title">{{ casa.titulo }}</h3>
-            <p class="house-details">
-                {{ casa.localizacao }} · {{ casa.hospedes }} hóspedes
-            </p>
+
+    <select name="categoria" class="filtro-select">
+      <option value="">Todas as categorias</option>
+      {% for cat in categorias %}
+        <option value="{{ cat.id }}" {% if categoria_selecionada == cat.id|stringformat:"s" %}selected{% endif %}>
+          {{ cat.nome }}
+        </option>
+      {% endfor %}
+    </select>
+
+
+    <input
+      type="number"
+      name="hospedes"
+      min="1"
+      value="{{ hospedes_min }}"
+      placeholder="Mín. hóspedes"
+      class="filtro-input filtro-hospedes"
+    />
+
+
+    <button type="submit" class="btn btn-dark">Filtrar</button>
+    <a href="{% url 'casas' %}" class="btn btn-outline btn-outline-escuro">Limpar</a>
+  </form>
+
+
+  <div class="houses-grid houses-grid-casas">
+    {% for casa in casas %}
+      <div class="house-card">
+        <div class="house-img-wrapper house-img-wrapper-casas">
+          <span class="house-badge">{{ casa.numero }}</span>
+          <img src="{{ casa.imagem }}" alt="{{ casa.titulo }}" class="house-img">
         </div>
-        {% empty %}
-        <p>Nenhuma casa cadastrada no momento.</p>
-        {% endfor %}
+        <h3 class="house-title">{{ casa.titulo }}</h3>
+        <p class="house-details">
+          {{ casa.localizacao }} • {{ casa.hospedes }} hóspedes
+        </p>
+      </div>
+    {% empty %}
+      <p>Nenhuma casa encontrada com os filtros selecionados.</p>
+    {% endfor %}
+  </div>
 
+
+  {% if page_obj.paginator.num_pages > 1 %}
+    <div class="paginacao">
+      {% if page_obj.has_previous %}
+        <a
+          href="?page={{ page_obj.previous_page_number }}&q={{ busca }}&categoria={{ categoria_selecionada }}&hospedes={{ hospedes_min }}"
+          class="btn btn-outline btn-outline-escuro"
+        >
+          &larr; Anterior
+        </a>
+      {% endif %}
+
+
+      <span class="paginacao-info">
+        Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}
+      </span>
+
+
+      {% if page_obj.has_next %}
+        <a
+          href="?page={{ page_obj.next_page_number }}&q={{ busca }}&categoria={{ categoria_selecionada }}&hospedes={{ hospedes_min }}"
+          class="btn btn-outline btn-outline-escuro"
+        >
+          Próxima &rarr;
+        </a>
+      {% endif %}
     </div>
+  {% endif %}
 
 
-    <section style="margin-bottom: 60px;">
-        <span class="sub-tag" style="color: var(--text-muted); margin-bottom: 4px;">— DETALHES</span>
-        <h2 class="section-title" style="margin-bottom: 24px;">Como é cada casa</h2>
-
-        {% for casa in casas %}
-        <div class="house-list-item">
-            <div class="house-list-info">
-                <span class="house-list-number">{{ casa.numero }}</span>
-                <h3 class="house-list-title">{{ casa.titulo }}</h3>
-                <p class="house-list-specs">
-                    {{ casa.hospedes }} hóspedes · {{ casa.quartos }} quartos · {{ casa.localizacao }}
-                </p>
-            </div>
-
-            <div class="house-list-desc">
-                {{ casa.descricao }}
-            </div>
+  <section class="detalhes-section">
+    <span class="sub-tag sub-tag-muted">- DETALHES</span>
+    <h2 class="section-title detalhes-titulo">Como é cada casa</h2>
+    {% for casa in casas %}
+      <div class="house-list-item">
+        <div class="house-list-info">
+          <span class="house-list-number">{{ casa.numero }}</span>
+          <h3 class="house-list-title">{{ casa.titulo }}</h3>
+          <p class="house-list-specs">
+            {{ casa.hospedes }} hóspedes • {{ casa.quartos }} quartos • {{ casa.localizacao }}
+          </p>
         </div>
-        {% empty %}
-        <p>Nenhuma casa cadastrada.</p>
-        {% endfor %}
-    </section>
-
-   
-    <section class="cta-card" style="background-color: #f1ebd8; color: var(--text-main); display: flex; justify-content: space-between; align-items: center;">
-        <div>
-            <h2 class="cta-title" style="color: var(--text-main); margin-bottom: 8px;">Não sabe qual escolher?</h2>
-            <p class="cta-desc" style="color: var(--text-muted); margin-bottom: 0;">Conta um pouco sobre a sua viagem e veja o que guia a escolha na nossa página sobre a agência.</p>
+        <div class="house-list-desc">
+          {{ casa.descricao }}
         </div>
-        <div class="btn-group">
-            <a href="{% url 'sobre' %}" class="btn btn-dark">Sobre a Valen</a>
-            <a href="{% url 'home' %}" class="btn btn-outline" style="color: var(--text-main); border-color: rgba(0,0,0,0.2);">Voltar ao início</a>
-        </div>
-    </section>
+      </div>
+    {% empty %}
+      <p>Nenhuma casa cadastrada.</p>
+    {% endfor %}
+  </section>
 
+
+  <section class="cta-card cta-card-casas">
+    <div>
+      <h2 class="cta-title cta-titulo-casas">Não sabe qual escolher?</h2>
+      <p class="cta-desc cta-desc-casas">Conta um pouco sobre a sua viagem e veja o que guia a escolha na nossa página sobre a agência.</p>
+    </div>
+    <div class="btn-group">
+      <a href="{% url 'sobre' %}" class="btn btn-dark">Sobre a Valen</a>
+      <a href="{% url 'home' %}" class="btn btn-outline btn-outline-escuro">Voltar ao início</a>
+    </div>
+  </section>
 </div>
 {% endblock %}
