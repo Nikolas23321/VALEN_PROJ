@@ -149,23 +149,29 @@ body {
 
 .btn-group {
   display: flex;
+  flex-wrap: wrap;
   gap: 12px;
 }
 
-.btn {
-  display: inline-block;
+.btn,
+a.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 12px 24px;
   border-radius: 24px;
   font-size: 0.9rem;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
-  border: none;
-  transition: transform 0.2s, opacity 0.2s;
+  border: 1px solid transparent;
+  transition: transform 0.2s, opacity 0.2s, background-color 0.2s;
+  white-space: nowrap;
+  max-width: 100%;
 }
 
 .btn:hover {
-  opacity: 0.9;
+  opacity: 0.92;
   transform: translateY(-1px);
 }
 
@@ -183,6 +189,21 @@ body {
 .btn-dark {
   background-color: var(--bg-dark);
   color: #ffffff;
+}
+
+.btn-outline-escuro,
+a.btn.btn-outline-escuro,
+button.btn.btn-outline-escuro {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  border: 1px solid rgba(26, 26, 26, 0.35);
+}
+
+.btn-outline-escuro:hover,
+a.btn.btn-outline-escuro:hover,
+button.btn.btn-outline-escuro:hover {
+  background-color: #ece7db;
+  color: #1a1a1a;
 }
 
 .stats-section {
@@ -211,7 +232,6 @@ body {
   color: var(--text-muted);
 }
 
-
 .section-header {
   display: flex;
   justify-content: space-between;
@@ -234,29 +254,48 @@ body {
 
 .houses-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
   margin-bottom: 60px;
+}
+
+.houses-grid-casas {
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
 }
 
 .house-card {
   text-decoration: none;
   color: inherit;
-  display: block;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  min-width: 0;
+  overflow: hidden;
 }
 
 .house-img-wrapper {
   position: relative;
-  height: 260px;
-  border-radius: var(--radius-md);
+  height: 240px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   margin-bottom: 12px;
+  background-color: var(--bg-accent-light);
+}
+
+.house-img-wrapper-casas {
+  height: 240px;
 }
 
 .house-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
   transition: transform 0.3s ease;
 }
 
@@ -268,12 +307,14 @@ body {
   position: absolute;
   top: 12px;
   left: 12px;
-  background-color: rgba(255, 255, 255, 0.85);
+  background-color: rgba(255, 255, 255, 0.9);
+  color: var(--text-main);
   backdrop-filter: blur(4px);
   padding: 2px 8px;
   border-radius: 12px;
   font-size: 0.75rem;
   font-weight: 600;
+  z-index: 2;
 }
 
 .house-title {
@@ -283,7 +324,7 @@ body {
 }
 
 .house-details {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
@@ -364,6 +405,7 @@ body {
 .house-list-item {
   display: flex;
   justify-content: space-between;
+  gap: 24px;
   padding: 24px 0;
   border-bottom: 1px solid rgba(0,0,0,0.08);
 }
@@ -440,7 +482,6 @@ body {
   color: #a0aec0;
 }
 
-
 .main-footer {
   background-color: var(--bg-dark);
   color: #ffffff;
@@ -510,55 +551,37 @@ body {
   margin-bottom: 4px;
 }
 
-
 .sub-tag-muted::before {
   background-color: var(--text-muted);
 }
 
-
-.btn-outline-escuro {
-  color: var(--text-main);
-  border-color: rgba(0, 0, 0, 0.2);
-}
-
-
-.houses-grid-casas {
-  grid-template-columns: 1fr 1fr;
-  gap: 24px;
-  margin-bottom: 32px;
-}
-
-
-.house-img-wrapper-casas {
-  height: 320px;
-}
-
-
 .casas-header {
-  margin-bottom: 40px;
+  margin-bottom: 32px;
   margin-top: 20px;
 }
-
 
 .casas-header-top {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 40px;
+  gap: 24px;
+  flex-wrap: wrap;
 }
 
+.casas-header-texto {
+  flex: 1 1 320px;
+  min-width: 0;
+}
 
 .casas-titulo {
   font-size: 2.5rem;
 }
 
-
 .casas-subtitulo {
   color: var(--text-muted);
-  max-width: 420px;
+  max-width: 100%;
   font-size: 0.9rem;
 }
-
 
 .filtros-form {
   display: flex;
@@ -567,7 +590,6 @@ body {
   align-items: center;
   margin-bottom: 32px;
 }
-
 
 .filtro-input,
 .filtro-select {
@@ -580,17 +602,14 @@ body {
   border-radius: var(--radius-sm);
 }
 
-
 .filtro-busca {
   flex: 1;
   min-width: 200px;
 }
 
-
 .filtro-hospedes {
   width: 150px;
 }
-
 
 .paginacao {
   display: flex;
@@ -600,22 +619,18 @@ body {
   margin-bottom: 60px;
 }
 
-
 .paginacao-info {
   color: var(--text-muted);
   font-size: 0.9rem;
 }
 
-
 .detalhes-section {
   margin-bottom: 60px;
 }
 
-
 .detalhes-titulo {
   margin-bottom: 24px;
 }
-
 
 .cta-card-casas {
   background-color: #23f1ebd8;
@@ -623,16 +638,146 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
 }
-
 
 .cta-titulo-casas {
   color: var(--text-main);
   margin-bottom: 8px;
 }
 
-
 .cta-desc-casas {
   color: var(--text-muted);
   margin-bottom: 0;
+}
+
+.mensagens-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.mensagem-alerta {
+  padding: 14px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  background-color: var(--bg-accent-light);
+  color: var(--text-main);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.mensagem-success {
+  background-color: #e6f4ea;
+  border-color: #34a853;
+  color: #134e24;
+}
+
+.mensagem-error,
+.mensagem-warning {
+  background-color: #fce8e6;
+  border-color: #ea4335;
+  color: #7a1c14;
+}
+
+.crud-form-card,
+.crud-confirm-card {
+  background-color: var(--bg-card);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  margin-bottom: 40px;
+}
+
+.crud-campos {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.crud-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.crud-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--bg-dark);
+}
+
+.crud-campo input[type="text"],
+.crud-campo input[type="number"],
+.crud-campo input[type="url"],
+.crud-campo select,
+.crud-campo textarea {
+  font-family: inherit;
+  font-size: 0.9rem;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  padding: 10px 14px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  width: 100%;
+}
+
+.crud-campo textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.crud-ajuda {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.crud-erro {
+  font-size: 0.85rem;
+  color: #b42318;
+}
+
+.crud-acoes {
+  margin-top: 16px;
+}
+
+.crud-card-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.crud-card-acoes .btn,
+.crud-card-acoes a.btn {
+  padding: 7px 11px;
+  font-size: 0.78rem;
+  line-height: 1.2;
+}
+
+.crud-sem-imagem {
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-accent-light);
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .split-feature,
+  .about-grid,
+  .footer-grid,
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .house-list-item {
+    flex-direction: column;
+  }
 }

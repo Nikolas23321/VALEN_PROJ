@@ -19,10 +19,24 @@
                 <a href="{% url 'home' %}" class="nav-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">Início</a>
                 <a href="{% url 'casas' %}" class="nav-link {% if request.resolver_match.url_name == 'casas' %}active{% endif %}">Casas de praia</a>
                 <a href="{% url 'sobre' %}" class="nav-link {% if request.resolver_match.url_name == 'sobre' %}active{% endif %}">Sobre</a>
+                {% if user.is_authenticated %}
+                    <span class="nav-link">Olá, {{ user.username }}</span>
+
+                    {% if user.is_superuser or user.groups.exists %}
+                        <a href="{% url 'casa_criar' %}" class="nav-link">Nova casa</a>
+                    {% endif %}
+
+                    <form method="post" action="{% url 'logout' %}" class="logout-form">
+                        {% csrf_token %}
+                        <button type="submit" class="nav-link">Sair</button>
+                    </form>
+                {% else %}
+                    <a href="{% url 'login' %}" class="nav-link">Entrar</a>
+                    <a href="{% url 'cadastrar_usuario' %}" class="nav-link">Criar conta</a>
+                {% endif %}
             </nav>
         </div>
     </header>
-
    
     <main>
         {% block content %}

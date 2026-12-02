@@ -1,0 +1,79 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ casa.titulo|default:casa }} — Detalhes</title>
+  <link rel="stylesheet" href="{% static 'core/style.css' %}">
+</head>
+<body>
+  <header class="main-header">
+    <div class="container">
+      <a href="{% url 'home' %}" class="logo">Valen<span>.</span></a>
+      <nav class="main-nav">
+        <a href="{% url 'home' %}" class="nav-link">Início</a>
+        <a href="{% url 'casas' %}" class="nav-link active">Casas</a>
+        <a href="{% url 'sobre' %}" class="nav-link">Sobre</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container detalhes-section">
+    {% include "core/mensagens.html" %}
+
+    <div class="casas-header">
+      <div class="casas-header-top">
+        <div>
+          <span class="sub-tag sub-tag-muted">Detalhes da casa</span>
+          <h1 class="section-title casas-titulo">{{ casa.titulo|default:casa }}</h1>
+        </div>
+        <div class="btn-group">
+          <a href="{% url 'casa_criar' %}" class="btn btn-primary">Nova casa</a>
+          <a href="{% url 'casa_editar' casa.pk %}" class="btn btn-outline-escuro">Editar</a>
+          <a href="{% url 'casa_excluir' casa.pk %}" class="btn btn-dark">Excluir</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="split-feature">
+      <div class="split-img-wrapper">
+        {% if casa.imagem %}
+          <img src="{{ casa.imagem.url }}" alt="{{ casa.titulo|default:casa }}" class="split-img">
+        {% else %}
+          <div class="crud-sem-imagem">Sem imagem cadastrada</div>
+        {% endif %}
+      </div>
+
+      <div class="split-content">
+        <h2 class="split-title">Informações gerais</h2>
+        {% if casa.categoria %}
+          <p class="split-text"><strong>Categoria:</strong> {{ casa.categoria }}</p>
+        {% endif %}
+        {% if casa.localizacao %}
+          <p class="split-text"><strong>Localização:</strong> {{ casa.localizacao }}</p>
+        {% endif %}
+        {% if casa.hospedes %}
+          <p class="split-text"><strong>Capacidade:</strong> {{ casa.hospedes }} hóspedes</p>
+        {% endif %}
+        {% if casa.descricao %}
+          <p class="split-text">{{ casa.descricao }}</p>
+        {% endif %}
+
+        <div class="btn-group crud-acoes">
+          <a href="{% url 'casas' %}" class="btn btn-outline-escuro">Voltar para casas</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Valen Agência</span>
+        <span>CRUD de Casas</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

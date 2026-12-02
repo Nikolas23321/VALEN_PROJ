@@ -55,14 +55,12 @@
             <div class="house-card">
                 <div class="house-img-wrapper">
                     <span class="house-badge">{{ casa.numero }}</span>
-                    <img src="{{ casa.imagem }}" alt="{{ casa.titulo }}" class="house-img">
+                    {% if casa.imagem %}
+                        <img src="{{ casa.imagem.url }}" alt="{{ casa.titulo }}" class="house-img">
+                    {% else %}
+                        <div class="crud-sem-imagem">Sem imagem</div>
+                    {% endif %}
                 </div>
-
-                <h3 class="house-title">{{ casa.titulo }}</h3>
-                <p class="house-details">
-                    {{ casa.hospedes }} hóspedes · {{ casa.quartos }} quartos
-                </p>
-                <p class="house-details">{{ casa.descricao }}</p>
             </div>
 
             {% empty %}

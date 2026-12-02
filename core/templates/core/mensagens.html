@@ -1,0 +1,9 @@
+{% if messages %}
+  <div class="mensagens-lista">
+    {% for message in messages %}
+      <div class="mensagem-alerta mensagem-{{ message.tags|default:'info' }}">
+        <span>{{ message }}</span>
+      </div>
+    {% endfor %}
+  </div>
+{% endif %}
