@@ -25,6 +25,7 @@ class Casa(models.Model):
     )
     descricao = models.TextField()
     imagem = models.ImageField(upload_to="casas/", blank=True, null=True)
+    imagem_url = models.URLField("Ou URL da imagem", max_length=500, blank=True)
     ordem = models.PositiveIntegerField(default=1)
     destaque = models.BooleanField(default=False, verbose_name="Destaque na página inicial")
 
@@ -39,6 +40,12 @@ class Casa(models.Model):
 
     def __str__(self):
         return f"{self.numero} - {self.titulo}"
+
+    @property
+    def foto(self):
+        if self.imagem:
+            return self.imagem.url
+        return self.imagem_url
 
     def verificarDisponibilidade(self, entrada, saida):
         return not self.reservas.exclude(status=Reserva.CANCELADA).filter(

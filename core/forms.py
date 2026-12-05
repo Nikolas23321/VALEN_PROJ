@@ -12,6 +12,7 @@ class CasaForm(forms.ModelForm):
             "localizacao",
             "descricao",
             "imagem",
+            "imagem_url",
             "ordem",
             "categoria",
             "destaque"

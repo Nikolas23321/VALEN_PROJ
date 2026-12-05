@@ -38,8 +38,8 @@
 
     <div class="split-feature">
       <div class="split-img-wrapper">
-        {% if casa.imagem %}
-          <img src="{{ casa.imagem.url }}" alt="{{ casa.titulo|default:casa }}" class="split-img">
+        {% if casa.foto %}
+          <img src="{{ casa.foto }}" alt="{{ casa.titulo|default:casa }}" class="split-img">
         {% else %}
           <div class="crud-sem-imagem">Sem imagem cadastrada</div>
         {% endif %}

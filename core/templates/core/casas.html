@@ -69,8 +69,8 @@
       <div class="house-card house-card-clicavel">
         <div class="house-img-wrapper house-img-wrapper-casas">
           <span class="house-badge">{{ casa.numero }}</span>
-          {% if casa.imagem %}
-            <img src="{{ casa.imagem.url }}" alt="{{ casa.titulo }}" class="house-img">
+          {% if casa.foto %}
+            <img src="{{ casa.foto }}" alt="{{ casa.titulo }}" class="house-img">
           {% else %}
             <div class="crud-sem-imagem">Sem imagem</div>
           {% endif %}
@@ -89,8 +89,8 @@
       </div>
             <dialog id="modal-casa-{{ casa.pk }}" class="casa-modal">
         <form method="dialog"><button class="casa-modal-fechar" aria-label="Fechar">&times;</button></form>
-        {% if casa.imagem %}
-          <img src="{{ casa.imagem.url }}" alt="{{ casa.titulo }}" class="casa-modal-img">
+        {% if casa.foto %}
+          <img src="{{ casa.foto }}" alt="{{ casa.titulo }}" class="casa-modal-img">
         {% endif %}
         <h2>{{ casa.titulo }}</h2>
         <p><strong>Categoria:</strong> {{ casa.categoria }}</p>
@@ -131,34 +131,6 @@
       {% endif %}
     </div>
   {% endif %}
-
-  <section class="detalhes-section">
-    <span class="sub-tag sub-tag-muted">- DETALHES</span>
-    <h2 class="section-title detalhes-titulo">Como é cada casa</h2>
-    {% for casa in casas %}
-      <div class="house-list-item">
-        <div class="house-list-info">
-          <span class="house-list-number">{{ casa.numero }}</span>
-          <h3 class="house-list-title">{{ casa.titulo }}</h3>
-          <p class="house-list-specs">
-            {{ casa.hospedes }} hóspedes • {{ casa.quartos }} quartos • {{ casa.localizacao }}
-          </p>
-        </div>
-        <div class="house-list-desc">
-          {{ casa.descricao }}
-          <div class="btn-group crud-card-acoes">
-            <a href="{% url 'casa_detalhe' casa.pk %}" class="btn btn-outline-escuro">Detalhes</a>
-            {% if user.is_authenticated and user.is_superuser or user.groups.exists %}
-              <a href="{% url 'casa_editar' casa.pk %}" class="btn btn-outline-escuro">Editar</a>
-              <a href="{% url 'casa_excluir' casa.pk %}" class="btn btn-dark">Excluir</a>
-            {% endif %}
-          </div>
-        </div>
-      </div>
-    {% empty %}
-      <p>Nenhuma casa cadastrada.</p>
-    {% endfor %}
-  </section>
 
   <section class="cta-card cta-card-casas">
     <div class="casas-header-texto">

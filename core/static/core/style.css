@@ -817,3 +817,25 @@ button.btn.btn-outline-escuro:hover {
   border: 1px solid #ccc; 
   border-radius: var(--radius-sm); 
   font: inherit; }
+
+.calendarios { display: flex; 
+  flex-wrap: wrap; 
+  gap: 24px; 
+  margin: 16px 0 24px; }
+
+.calendario { 
+  border-collapse: collapse; 
+  text-align: center; }
+
+.calendario caption { 
+  font-weight: 700; 
+  margin-bottom: 8px; }
+
+.calendario th, .calendario td { 
+  width: 36px; 
+  height: 32px; }
+
+.calendario td.ocupado { 
+  background: #f4c7c3; 
+  text-decoration: line-through; 
+  border-radius: 6px; }

@@ -55,8 +55,8 @@
             <div class="house-card">
                 <div class="house-img-wrapper">
                     <span class="house-badge">{{ casa.numero }}</span>
-                    {% if casa.imagem %}
-                        <img src="{{ casa.imagem.url }}" alt="{{ casa.titulo }}" class="house-img">
+                    {% if casa.foto %}
+                        <img src="{{ casa.foto }}" alt="{{ casa.titulo }}" class="house-img">
                     {% else %}
                         <div class="crud-sem-imagem">Sem imagem</div>
                     {% endif %}
