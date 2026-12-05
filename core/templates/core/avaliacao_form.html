@@ -1,0 +1,12 @@
+{% extends "core/base.html" %}
+
+{% block content %}
+<div class="container detalhes-section">
+  <h1 class="section-title">Avaliar {{ reserva.casa.titulo }}</h1>
+  <form method="post" class="crud-form-card">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Enviar avaliação</button>
+  </form>
+</div>
+{% endblock %}

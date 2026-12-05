@@ -1,5 +1,5 @@
 from django import forms
-from .models import Casa, Reserva
+from .models import Casa, Reserva, Avaliacao
 
 class CasaForm(forms.ModelForm):
     class Meta:
@@ -28,3 +28,8 @@ class ReservaForm(forms.ModelForm):
             "data_entrada": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
             "data_saida": forms.DateInput(attrs={"type": "date"}, format="%Y-%m-%d"),
         }
+
+class AvaliacaoForm(forms.ModelForm):
+    class Meta:
+        model = Avaliacao
+        fields = ["nota", "comentario"]
