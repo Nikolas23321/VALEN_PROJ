@@ -781,3 +781,39 @@ button.btn.btn-outline-escuro:hover {
     flex-direction: column;
   }
 }
+
+.house-card-clicavel { 
+  cursor: pointer; }
+
+.casa-modal { 
+  margin: auto; 
+  width: min(600px, 92vw); 
+  max-height: 90vh; 
+  overflow-y: auto; 
+  padding: 24px; 
+  border: none; 
+  border-radius: var(--radius-lg); }
+  
+.casa-modal::backdrop { 
+  background: rgba(0, 0, 0, 0.6); }
+
+.casa-modal-img { 
+  width: 100%; 
+  height: 260px; 
+  object-fit: cover; 
+  border-radius: var(--radius-md); 
+  margin: 12px 0; }
+
+.casa-modal-fechar { 
+  float: right; 
+  border: none; 
+  background: none; 
+  font-size: 1.8rem; 
+  cursor: pointer; }
+
+.reserva-campo input { 
+  width: 100%; 
+  padding: 10px 12px; 
+  border: 1px solid #ccc; 
+  border-radius: var(--radius-sm); 
+  font: inherit; }

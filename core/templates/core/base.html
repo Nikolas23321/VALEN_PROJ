@@ -21,7 +21,7 @@
                 <a href="{% url 'sobre' %}" class="nav-link {% if request.resolver_match.url_name == 'sobre' %}active{% endif %}">Sobre</a>
                 {% if user.is_authenticated %}
                     <span class="nav-link">Olá, {{ user.username }}</span>
-
+                    <a href="{% url 'minhas_reservas' %}" class="nav-link">Minhas reservas</a>
                     {% if user.is_superuser or user.groups.exists %}
                         <a href="{% url 'casa_criar' %}" class="nav-link">Nova casa</a>
                     {% endif %}

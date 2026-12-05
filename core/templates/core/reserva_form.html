@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+
+{% block title %}Reservar - Valen{% endblock %}
+
+{% block content %}
+<div class="container detalhes-section">
+  <div class="casas-header">
+    <span class="sub-tag sub-tag-muted">Contato e reserva</span>
+    <h1 class="section-title casas-titulo">{{ casa.titulo }}</h1>
+    <p>Capacidade: até {{ casa.hospedes }} hóspedes</p>
+  </div>
+
+  <form method="post" class="crud-form-card">
+    {% csrf_token %}
+    <div class="crud-erro">{{ form.non_field_errors }}</div>
+    <div class="crud-campos">
+      {% for field in form %}
+        <div class="crud-campo reserva-campo">
+          <label for="{{ field.id_for_label }}" class="crud-label">{{ field.label }}</label>
+          {{ field }}
+          <div class="crud-erro">{{ field.errors }}</div>
+        </div>
+      {% endfor %}
+    </div>
+    <div class="btn-group crud-acoes">
+      <button type="submit" class="btn btn-primary">Confirmar reserva</button>
+      <a href="{% url 'casas' %}" class="btn btn-outline-escuro">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

@@ -9,4 +9,6 @@ urlpatterns = [
     path("casas/<int:pk>/", views.casa_detalhe, name="casa_detalhe"),
     path("casas/<int:pk>/editar/", views.casa_editar, name="casa_editar"),
     path("casas/<int:pk>/excluir/", views.casa_excluir, name="casa_excluir"),
+    path("casas/<int:pk>/reservar/", views.reserva_criar, name="reserva_criar"),
+    path("minhas-reservas/", views.minhas_reservas, name="minhas_reservas"),
 ]
