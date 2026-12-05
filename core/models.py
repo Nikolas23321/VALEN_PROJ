@@ -1,3 +1,4 @@
+from django.core.validators import MaxValueValidator, MinValueValidator
 from django.conf import settings
 from django.core.exceptions import ValidationError
 from django.db import models
@@ -113,3 +114,28 @@ class Reserva(models.Model):
             raise ValidationError(f"Esta casa aceita de 1 a {self.casa.hospedes} hóspedes.")
         if self.verificarConflito():
             raise ValidationError("Esta casa já está reservada nesse período.")
+
+class Avaliacao(models.Model):
+    reserva = models.OneToOneField(Reserva, on_delete=models.CASCADE, related_name="avaliacao")
+    nota = models.PositiveIntegerField(
+        "Nota (1 a 5)", validators=[MinValueValidator(1), MaxValueValidator(5)]
+    )
+    comentario = models.TextField("Comentário", blank=True)
+    criada_em = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return f"{self.reserva} - nota {self.nota}"
+
+
+class Pagamento(models.Model):
+    FORMAS = [("pix", "Pix"), ("cartao", "Cartão"), ("dinheiro", "Dinheiro")]
+    STATUS = [("pendente", "Pendente"), ("pago", "Pago"), ("estornado", "Estornado")]
+
+    reserva = models.OneToOneField(Reserva, on_delete=models.CASCADE, related_name="pagamento")
+    valor = models.DecimalField(max_digits=10, decimal_places=2, validators=[MinValueValidator(0)])
+    forma = models.CharField(max_length=10, choices=FORMAS)
+    status = models.CharField(max_length=10, choices=STATUS, default="pendente")
+    data_pagamento = models.DateField(blank=True, null=True)
+
+    def __str__(self):
+        return f"{self.reserva} - R$ {self.valor}"

@@ -3,9 +3,10 @@ from django.contrib.auth.decorators import login_required, user_passes_test
 from django.core.paginator import Paginator
 from django.db.models import Max, ProtectedError, Q
 from django.shortcuts import get_object_or_404, redirect, render
+from django.utils import timezone
 
 from usuarios.permissions import usuario_editor
-from .forms import CasaForm, ReservaForm
+from .forms import CasaForm, ReservaForm, AvaliacaoForm
 from .models import Casa, Categoria, Objetivo, Reserva
 
 def inicio(request):
@@ -164,3 +165,27 @@ def reserva_criar(request, pk):
 def minhas_reservas(request):
     reservas = request.user.reservas.select_related("casa")
     return render(request, "core/minhas_reservas.html", {"reservas": reservas})
+
+@login_required
+def avaliar_reserva(request, pk):
+    reserva = get_object_or_404(Reserva, pk=pk, usuario=request.user)
+
+    if reserva.status == Reserva.CANCELADA or reserva.data_saida > timezone.localdate():
+        messages.error(request, "Só é possível avaliar uma estadia já encerrada.")
+        return redirect("minhas_reservas")
+    if hasattr(reserva, "avaliacao"):
+        messages.error(request, "Esta estadia já foi avaliada.")
+        return redirect("minhas_reservas")
+
+    if request.method == "POST":
+        form = AvaliacaoForm(request.POST)
+        if form.is_valid():
+            avaliacao = form.save(commit=False)
+            avaliacao.reserva = reserva
+            avaliacao.save()
+            messages.success(request, "Avaliação registrada!")
+            return redirect("minhas_reservas")
+    else:
+        form = AvaliacaoForm()
+
+    return render(request, "core/avaliacao_form.html", {"form": form, "reserva": reserva})

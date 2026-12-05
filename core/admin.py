@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Casa, Categoria, Objetivo, Reserva
+from .models import Casa, Categoria, Objetivo, Reserva, Avaliacao, Pagamento
 
 @admin.register(Casa)
 class CasaAdmin(admin.ModelAdmin):
@@ -23,3 +23,11 @@ class ObjetivoAdmin(admin.ModelAdmin):
 class ReservaAdmin(admin.ModelAdmin):
     list_display = ('casa', 'usuario', 'data_entrada', 'data_saida', 'status')
     list_filter = ('status', 'casa')
+    list_editable = ('status',)
+
+@admin.register(Pagamento)
+class PagamentoAdmin(admin.ModelAdmin):
+    list_display = ('reserva', 'valor', 'forma', 'status', 'data_pagamento')
+    list_filter = ('status', 'forma')
+
+admin.site.register(Avaliacao)

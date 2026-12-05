@@ -21,6 +21,11 @@
         <p><strong>Saída:</strong> {{ reserva.data_saida|date:"d/m/Y" }}</p>
         <p><strong>Hóspedes:</strong> {{ reserva.quantidade_hospedes }}</p>
         <p><strong>Situação:</strong> {{ reserva.get_status_display }}</p>
+        {% if reserva.avaliacao %}
+          <p><strong>Sua nota:</strong> {{ reserva.avaliacao.nota }}/5</p>
+        {% elif reserva.status != "cancelada" %}
+          <a href="{% url 'avaliar_reserva' reserva.pk %}" class="btn btn-outline-escuro">Avaliar estadia</a>
+        {% endif %}
       </div>
     </div>
   {% empty %}
