@@ -61,6 +61,7 @@
         {% endif %}
 
         <div class="btn-group crud-acoes">
+          <a href="{% url 'reserva_criar' casa.pk %}" class="btn btn-primary">Reservar</a>
           <a href="{% url 'casas' %}" class="btn btn-outline-escuro">Voltar para casas</a>
         </div>
       </div>

@@ -1,4 +1,7 @@
+from django.conf import settings
+from django.core.exceptions import ValidationError
 from django.db import models
+from django.utils import timezone
 
 # Create your models here.
 
@@ -36,6 +39,12 @@ class Casa(models.Model):
     def __str__(self):
         return f"{self.numero} - {self.titulo}"
 
+    def verificarDisponibilidade(self, entrada, saida):
+        return not self.reservas.exclude(status=Reserva.CANCELADA).filter(
+            data_entrada__lt=saida,
+            data_saida__gt=entrada,
+        ).exists()
+
 
 class Objetivo(models.Model):
     numero = models.CharField(max_length=5)
@@ -48,3 +57,59 @@ class Objetivo(models.Model):
 
     def __str__(self):
         return f"{self.numero} - {self.titulo}"
+
+class Reserva(models.Model):
+    PENDENTE = "pendente"
+    CONFIRMADA = "confirmada"
+    CANCELADA = "cancelada"
+    STATUS = [
+        (PENDENTE, "Pendente"),
+        (CONFIRMADA, "Confirmada"),
+        (CANCELADA, "Cancelada"),
+    ]
+
+    casa = models.ForeignKey(Casa, on_delete=models.PROTECT, related_name="reservas")
+    usuario = models.ForeignKey(
+        settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="reservas"
+    )
+    data_entrada = models.DateField("Data de entrada")
+    data_saida = models.DateField("Data de saída")
+    quantidade_hospedes = models.PositiveIntegerField("Quantidade de hóspedes")
+    nome_contato = models.CharField("Nome", max_length=100)
+    email_contato = models.EmailField("E-mail")
+    telefone_contato = models.CharField("Telefone", max_length=20)
+    status = models.CharField(max_length=10, choices=STATUS, default=PENDENTE)
+    criada_em = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ["data_entrada"]
+
+    def __str__(self):
+        return f"{self.casa} ({self.data_entrada} a {self.data_saida})"
+
+    def validarDatas(self):
+        return self.data_entrada >= timezone.localdate() and self.data_saida > self.data_entrada
+
+    def validarHospedes(self):
+        return 1 <= self.quantidade_hospedes <= self.casa.hospedes
+
+    def verificarConflito(self):
+        conflitos = self.casa.reservas.exclude(status=self.CANCELADA).exclude(pk=self.pk)
+        return conflitos.filter(
+            data_entrada__lt=self.data_saida,
+            data_saida__gt=self.data_entrada,
+        ).exists()
+
+    def clean(self):
+        if not (self.casa_id and self.data_entrada and self.data_saida):
+            return
+        if self.status == self.CANCELADA:
+            return
+        if self.data_saida <= self.data_entrada:
+            raise ValidationError("A data de saída deve ser depois da data de entrada.")
+        if self._state.adding and not self.validarDatas():
+            raise ValidationError("A data de entrada não pode estar no passado.")
+        if self.quantidade_hospedes is not None and not self.validarHospedes():
+            raise ValidationError(f"Esta casa aceita de 1 a {self.casa.hospedes} hóspedes.")
+        if self.verificarConflito():
+            raise ValidationError("Esta casa já está reservada nesse período.")

@@ -1,0 +1,31 @@
+{% extends "core/base.html" %}
+
+{% block title %}Minhas reservas - Valen{% endblock %}
+
+{% block content %}
+<div class="container detalhes-section">
+  {% include "core/mensagens.html" %}
+
+  <div class="casas-header">
+    <h1 class="section-title casas-titulo">Minhas reservas</h1>
+  </div>
+
+  {% for reserva in reservas %}
+    <div class="house-list-item">
+      <div class="house-list-info">
+        <h3 class="house-list-title">{{ reserva.casa.titulo }}</h3>
+        <p class="house-list-specs">{{ reserva.casa.localizacao }}</p>
+      </div>
+      <div class="house-list-desc">
+        <p><strong>Entrada:</strong> {{ reserva.data_entrada|date:"d/m/Y" }}</p>
+        <p><strong>Saída:</strong> {{ reserva.data_saida|date:"d/m/Y" }}</p>
+        <p><strong>Hóspedes:</strong> {{ reserva.quantidade_hospedes }}</p>
+        <p><strong>Situação:</strong> {{ reserva.get_status_display }}</p>
+      </div>
+    </div>
+  {% empty %}
+    <p>Você ainda não fez nenhuma reserva.</p>
+    <a href="{% url 'casas' %}" class="btn btn-primary">Ver casas</a>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,12 +1,12 @@
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.core.paginator import Paginator
-from django.db.models import Max, Q
+from django.db.models import Max, ProtectedError, Q
 from django.shortcuts import get_object_or_404, redirect, render
 
 from usuarios.permissions import usuario_editor
-from .forms import CasaForm
-from .models import Casa, Categoria, Objetivo
+from .forms import CasaForm, ReservaForm
+from .models import Casa, Categoria, Objetivo, Reserva
 
 def inicio(request):
     casas_destaque = Casa.objects.select_related("categoria").filter(destaque=True)[:3]
@@ -124,8 +124,12 @@ def casa_excluir(request, pk):
 
     if request.method == "POST":
         nome_casa = str(casa)
-        casa.delete()
-        messages.success(request, f'Casa "{nome_casa}" excluída com sucesso!')
+        try:
+            casa.delete()
+        except ProtectedError:
+            messages.error(request, f'Casa "{nome_casa}" tem reservas e não pode ser excluída.')
+        else:
+            messages.success(request, f'Casa "{nome_casa}" excluída com sucesso!')
         return redirect("casas")
 
     return render(
@@ -133,3 +137,30 @@ def casa_excluir(request, pk):
         "core/casa_confirmar_exclusao.html",
         {"casa": casa},
     )
+
+@login_required
+def reserva_criar(request, pk):
+    casa = get_object_or_404(Casa, pk=pk)
+    reserva = Reserva(casa=casa, usuario=request.user)
+
+    if request.method == "POST":
+        form = ReservaForm(request.POST, instance=reserva)
+        if form.is_valid():
+            form.save()
+            messages.success(request, f'Reserva da casa "{casa}" registrada!')
+            return redirect("minhas_reservas")
+    else:
+        form = ReservaForm(
+            instance=reserva,
+            initial={
+                "nome_contato": request.user.get_full_name(),
+                "email_contato": request.user.email,
+            },
+        )
+
+    return render(request, "core/reserva_form.html", {"form": form, "casa": casa})
+
+@login_required
+def minhas_reservas(request):
+    reservas = request.user.reservas.select_related("casa")
+    return render(request, "core/minhas_reservas.html", {"reservas": reservas})

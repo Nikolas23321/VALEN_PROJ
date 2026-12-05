@@ -66,7 +66,7 @@
 
   <div class="houses-grid houses-grid-casas">
     {% for casa in casas %}
-      <div class="house-card">
+      <div class="house-card house-card-clicavel">
         <div class="house-img-wrapper house-img-wrapper-casas">
           <span class="house-badge">{{ casa.numero }}</span>
           {% if casa.imagem %}
@@ -80,13 +80,27 @@
           {{ casa.localizacao }} • {{ casa.hospedes }} hóspedes
         </p>
         <div class="btn-group crud-card-acoes">
-          <a href="{% url 'casa_detalhe' casa.pk %}" class="btn btn-outline-escuro">Ver detalhes</a>
+          <a href="{% url 'casa_detalhe' casa.pk %}" class="btn btn-outline-escuro" data-modal="modal-casa-{{ casa.pk }}">Ver detalhes</a>
           {% if user.is_authenticated and user.is_superuser or user.groups.exists %}
             <a href="{% url 'casa_editar' casa.pk %}" class="btn btn-outline-escuro">Editar</a>
             <a href="{% url 'casa_excluir' casa.pk %}" class="btn btn-dark">Excluir</a>
           {% endif %}
         </div>
       </div>
+            <dialog id="modal-casa-{{ casa.pk }}" class="casa-modal">
+        <form method="dialog"><button class="casa-modal-fechar" aria-label="Fechar">&times;</button></form>
+        {% if casa.imagem %}
+          <img src="{{ casa.imagem.url }}" alt="{{ casa.titulo }}" class="casa-modal-img">
+        {% endif %}
+        <h2>{{ casa.titulo }}</h2>
+        <p><strong>Categoria:</strong> {{ casa.categoria }}</p>
+        <p><strong>Localização:</strong> {{ casa.localizacao }}</p>
+        <p>{{ casa.hospedes }} hóspedes • {{ casa.quartos }} quartos</p>
+        <p>{{ casa.descricao }}</p>
+        <div class="btn-group crud-acoes">
+          <a href="{% url 'reserva_criar' casa.pk %}" class="btn btn-primary">Reservar</a>
+        </div>
+      </dialog>
     {% empty %}
       <p>Nenhuma casa encontrada com os filtros selecionados.</p>
     {% endfor %}
@@ -157,4 +171,21 @@
     </div>
   </section>
 </div>
+<script>
+  document.querySelectorAll(".house-card-clicavel").forEach(function (card) {
+    var link = card.querySelector("[data-modal]");
+    var modal = document.getElementById(link.dataset.modal);
+
+    card.addEventListener("click", function (evento) {
+      var outroLink = evento.target.closest("a");
+      if (outroLink && outroLink !== link) return;
+      evento.preventDefault();
+      modal.showModal();
+    });
+
+    modal.addEventListener("click", function (evento) {
+      if (evento.target === modal) modal.close();
+    });
+  });
+</script>
 {% endblock %}
