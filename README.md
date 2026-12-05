@@ -11,6 +11,10 @@ Sistema web de uma agência de aluguel de casas de praia no litoral do Rio Grand
 - Cadastro, edição e exclusão de casas (administrador e grupo Editores)
 - Reserva por datas, com validação de hóspedes e conflitos
 - Consulta das próprias reservas
+- Calendário de disponibilidade das casas
+- Avaliação da estadia
+- Gestão de pagamentos pelo painel administrativo
+- Imagem da casa por upload ou URL
 
 ## Tecnologias
 Python, Django, SQLite, HTML, CSS, JavaScript, Git e GitHub

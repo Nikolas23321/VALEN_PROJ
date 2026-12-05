@@ -1,3 +1,5 @@
+import calendar
+from datetime import date, timedelta
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required, user_passes_test
 from django.core.paginator import Paginator
@@ -139,6 +141,26 @@ def casa_excluir(request, pk):
         {"casa": casa},
     )
 
+def montar_calendario(casa, quantidade=3):
+    hoje = timezone.localdate()
+    ocupados = set()
+    for reserva in casa.reservas.exclude(status=Reserva.CANCELADA).filter(data_saida__gt=hoje):
+        dia = reserva.data_entrada
+        while dia < reserva.data_saida:  # o dia da saída fica livre
+            ocupados.add(dia)
+            dia += timedelta(days=1)
+
+    meses = []
+    ano, mes = hoje.year, hoje.month
+    for _ in range(quantidade):
+        semanas = [
+            [{"numero": d.day, "do_mes": d.month == mes, "ocupado": d in ocupados} for d in semana]
+            for semana in calendar.Calendar(firstweekday=6).monthdatescalendar(ano, mes)
+        ]
+        meses.append({"inicio": date(ano, mes, 1), "semanas": semanas})
+        ano, mes = (ano + 1, 1) if mes == 12 else (ano, mes + 1)
+    return meses
+
 @login_required
 def reserva_criar(request, pk):
     casa = get_object_or_404(Casa, pk=pk)
@@ -159,7 +181,11 @@ def reserva_criar(request, pk):
             },
         )
 
-    return render(request, "core/reserva_form.html", {"form": form, "casa": casa})
+    return render(
+        request,
+        "core/reserva_form.html",
+        {"form": form, "casa": casa, "meses": montar_calendario(casa)},
+    )
 
 @login_required
 def minhas_reservas(request):

@@ -10,6 +10,24 @@
     <p>Capacidade: até {{ casa.hospedes }} hóspedes</p>
   </div>
 
+  <h2>Disponibilidade</h2>
+  <p>Os dias riscados em vermelho já estão ocupados.</p>
+  <div class="calendarios">
+    {% for mes in meses %}
+      <table class="calendario">
+        <caption>{{ mes.inicio|date:"F Y" }}</caption>
+        <tr><th>D</th><th>S</th><th>T</th><th>Q</th><th>Q</th><th>S</th><th>S</th></tr>
+        {% for semana in mes.semanas %}
+          <tr>
+            {% for dia in semana %}
+              <td {% if dia.do_mes and dia.ocupado %}class="ocupado"{% endif %}>{% if dia.do_mes %}{{ dia.numero }}{% endif %}</td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </table>
+    {% endfor %}
+  </div>
+
   <form method="post" class="crud-form-card">
     {% csrf_token %}
     <div class="crud-erro">{{ form.non_field_errors }}</div>
